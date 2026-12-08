@@ -81,10 +81,10 @@
         <h2>ابدأ الاختبار</h2>
         <p class="subtitle" id="sessionTitle">جارٍ تحميل الاختبار…</p>
         <label for="studentId">رقم الدخول (ID)</label>
-        <input id="studentId" autocomplete="off" inputmode="numeric" maxlength="5" placeholder="اكتب رقم الـ ID (5 أرقام)">
+        <input id="studentId" dir="auto" autocomplete="off" autocapitalize="characters" maxlength="30" placeholder="اكتب الـ ID الخاص بك">
         <button id="startBtn" class="primary" type="button">ابدأ الاختبار</button>
         <p id="entryStatus" class="status" role="status"></p>
-        <p class="hint">رقم الدخول خاص بك وحدك، ويمكن استخدامه مرة واحدة فقط.</p>
+        <p class="hint">الـ ID خاص بك وحدك، ويمكن استخدامه مرة واحدة فقط.</p>
       </section>
 
       <section id="quiz" class="hidden">
@@ -146,7 +146,7 @@
     ["entry", "quiz", "result"].forEach(section => $(section).classList.toggle("hidden", section !== id));
   }
   // رابط الـ Web app من Apps Script (ينتهي بـ /exec)
-  const API_URL = "https://script.google.com/macros/s/AKfycbxLHl-WxFskVmzLllaDkQvgsb0aDw0IAIKMaYmzpgLQ3S0-92ayEdu3ym2THcJSycF6/exec";
+  const API_URL = "https://script.google.com/macros/s/AKfycbxw62hLrf3iFxXkxe-7_rh5OasthfA0N43IE3rFeaavNbcBcr5Kp83_9jae5l5gtMBX/exec";
 
   async function callServer(method, ...args) {
     if (API_URL.includes("PASTE_YOUR")) throw new Error("لازم تحط رابط الـ Web App (ينتهي بـ /exec) في متغير API_URL.");
@@ -180,7 +180,7 @@
   async function startQuiz() {
     if (busy) return;
     const id = $("studentId").value.trim();
-    if (id.length < 5) return setStatus("entryStatus", "اكتب رقم الدخول المكوّن من 5 أرقام.", "bad");
+    if (id.length < 3) return setStatus("entryStatus", "اكتب الـ ID الخاص بك أولًا.", "bad");
     busy = true;
     $("startBtn").disabled = true;
     setStatus("entryStatus", "جارٍ فتح الاختبار…");
