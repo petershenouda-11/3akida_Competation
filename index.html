@@ -88,6 +88,7 @@
       </section>
 
       <section id="quiz" class="hidden">
+        <p id="welcome" style="margin:0 0 14px;font-size:18px;font-weight:700"></p>        
         <div class="quiz-head">
           <span class="pill" id="questionCounter">السؤال 1</span>
           <span class="timer" id="timer">00:00</span>
@@ -196,6 +197,7 @@
       currentIndex = 0;
       deadline = Date.now() + result.durationSeconds * 1000;
       showSection("quiz");
+      $("welcome").textContent = "مرحبًا " + (result.studentName || "");      
       renderQuestion();
       clearInterval(timerInterval);
       timerInterval = setInterval(updateTimer, 250);
